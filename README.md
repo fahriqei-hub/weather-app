@@ -1,56 +1,97 @@
-# Welcome to your Expo app 👋
+# Weather App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplikasi ramalan cuaca untuk Android dan iOS yang dibuat dengan React Native (Expo) dan TypeScript. Pengguna cukup mengetik nama kota untuk melihat kondisi cuaca saat ini dan prakiraan tujuh hari ke depan, tanpa perlu membuka banyak situs atau mengatur API key.
 
-## Get started
+Proyek ini dibuat sebagai tugas kuliah untuk mempelajari pengembangan aplikasi mobile, pemanggilan REST API, dan alur kerja Git dengan feature branch.
 
-1. Install dependencies
+## Fitur Utama
 
+- Pencarian cuaca berdasarkan nama kota di seluruh dunia
+- Pilihan kota cepat (Bandung, Jakarta, Surabaya, Medan, Yogyakarta, Makassar, Denpasar)
+- Cuaca saat ini: suhu, kondisi cuaca, suhu tertinggi dan terendah hari ini
+- Detail tambahan: suhu terasa seperti, kelembapan, kecepatan angin, dan waktu lokal kota
+- Prakiraan 7 hari lengkap dengan peluang hujan
+- Pergantian satuan suhu °C dan °F
+- Warna kartu utama yang berubah mengikuti cuaca dan waktu (siang atau malam)
+- Pesan error yang jelas saat kota tidak ditemukan atau koneksi gagal
+
+## Teknologi yang Digunakan
+
+| Kategori | Teknologi |
+|---|---|
+| Bahasa | TypeScript |
+| Framework | React Native, Expo (SDK 58), Expo Router |
+| Pustaka UI | `@expo/vector-icons`, `expo-linear-gradient`, `react-native-safe-area-context` |
+| Sumber data | [Open-Meteo](https://open-meteo.com/) (Geocoding API dan Forecast API) |
+| Database | Tidak ada, data diambil langsung dari API |
+
+Open-Meteo gratis dan tidak membutuhkan API key, sehingga aplikasi bisa langsung dijalankan setelah instalasi.
+
+## Cara Instalasi dan Menjalankan
+
+### Prasyarat
+
+- [Node.js](https://nodejs.org/) versi LTS
+- [Git](https://git-scm.com/)
+- Aplikasi **Expo Go** di HP Android atau iOS (versi terbaru yang mendukung SDK 58)
+- HP dan komputer terhubung ke **jaringan Wi-Fi yang sama**
+
+### Langkah-langkah
+
+1. Kloning repositori:
+   ```bash
+   git clone https://github.com/USERNAME/weather-app.git
+   cd weather-app
+   ```
+
+2. Pasang dependensi:
    ```bash
    npm install
    ```
 
-2. Start the app
-
+3. Jalankan server pengembangan:
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+4. Buka aplikasi:
+   - **HP:** pindai QR code yang muncul di terminal dengan Expo Go
+   - **Emulator Android:** tekan `a` di terminal
+   - **Browser:** tekan `w` di terminal
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+### Jika aplikasi tidak bisa terbuka di Expo Go
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+- **Layar biru "Something went wrong":** biasanya HP tidak bisa menjangkau komputer. Izinkan **Node.js JavaScript Runtime** di Windows Firewall untuk jaringan Private, atau pastikan profil Wi-Fi diatur ke Private.
+- **Tetap gagal:** jalankan dengan tunnel. Pada SDK 58, login Expo dulu dengan `npx expo login`, lalu `npx expo start --tunnel`.
+- **Tampilan tidak berubah setelah edit:** bersihkan cache dengan `npx expo start -c`.
 
-## Get a fresh project
+## Tangkapan Layar
 
-When you're ready, run:
+<img width="410" height="911" alt="image" src="https://github.com/user-attachments/assets/27f5f012-6310-4288-b97e-dc988100584d" />
+<img width="410" height="911" alt="image" src="https://github.com/user-attachments/assets/643f5756-9287-42da-b3c2-c3c64bbf07e4" />
 
-```bash
-npm run reset-project
+
+## Struktur Proyek
+
+```
+weather-app/
+├── src/
+│   ├── app/
+│   │   ├── _layout.tsx      # Layout utama navigasi
+│   │   └── index.tsx        # Halaman cuaca
+│   └── services/
+│       └── weatherApi.ts    # Pemanggilan Open-Meteo API
+├── assets/                  # Ikon dan gambar aplikasi
+├── docs/screenshots/        # Tangkapan layar untuk README
+└── package.json
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## Sumber Data
 
-### Other setup steps
+Data cuaca disediakan oleh [Open-Meteo.com](https://open-meteo.com/) dan dilisensikan di bawah [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## Pembuat
 
-## Learn more
+**Fahri Qeizal Sabil**
 
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+© 2026 Fahri Qeizal Sabil
